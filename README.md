@@ -12,10 +12,21 @@
 | 목적 | 초등부 학생/교사 달란트 적립, 사용, 상품 구매, 운영 관리를 한 곳에서 처리 |
 | 배포 | GitHub Pages 정적 사이트 |
 | 데이터 | Supabase PostgreSQL, Auth, Storage, RPC, RLS |
-| 현재 버전 | `v4.2.16` (`js/version.js` 기준, 2026-08-24) |
+| 현재 버전 | `v4.2.19` (`js/version.js` 기준, 2026-08-25) |
 | 작성 기준 | `develop` 브랜치 현재 코드와 `APP_VERSION.history` |
 
 ## 현재 버전 요약
+
+- **v4.2.19 주요 변경 사항**:
+  - 구매 관리 전체 탭에서 현재 상태를 처리한 담당자와 시각을 표시합니다. 구매 신청·취소 상태는 저장된 처리자 정보가 없어 표시하지 않습니다.
+
+- **v4.2.18 주요 변경 사항**:
+  - 구매 주문 프로필 조회 RPC의 `department_id` 컬럼 충돌을 수정해, 관리 부서 밖 주문의 신청자·부서 정보를 정상 표시합니다.
+  - 운영 DB에는 수정된 `docs/TASK-112_purchase_order_profile_context_visibility.sql`을 다시 적용해야 합니다.
+
+- **v4.2.17 주요 변경 사항**:
+  - 구매 관리의 기존 주문 목록 권한은 그대로 유지하면서, 표시된 주문의 신청자·부서·이전 처리자 정보를 관리 부서와 관계없이 확인할 수 있도록 보완했습니다.
+  - 운영 DB에는 `docs/TASK-112_purchase_order_profile_context_visibility.sql` 적용이 필요합니다.
 
 - **v4.2.16 주요 변경 사항**:
   - 최고관리자 전역 권한 승격과 사용자 수정 예외를 되돌려, 현재 `permission_level`별 기존 기능 규칙을 복구했습니다.
@@ -592,11 +603,11 @@ CHO-Talents/
 - **Frontend:** HTML / CSS / Vanilla JavaScript
 - **Backend:** Supabase (PostgreSQL, Auth, REST, RPC, RLS, Storage)
 - **Hosting:** GitHub Pages
-- **Auth:** Supabase email/password Auth. 화면에서는 `아이디 + @cho-talents.app` 형태로 로그인 처리. 24시간 유휴 시 자동 로그아웃
+- **Auth:** Supabase email/password Auth. 화면에서는 `아이디 + @cho-talents.app` 형태로 로그인 처리.
 - **Security:** RLS 정책과 `SECURITY DEFINER` RPC로 사용자/달란트/로그 등 민감 데이터 접근 제어
 - **에러 처리:** `tErr()` 함수로 영문 DB 에러를 한글로 자동 변환, 전체 기능에 `logError`/`logWarn`/`logInfo` 로깅
 - **Slack 알림:** 부서별/유형별 채널 분리 라우팅. 브라우저에서 `js/slack-notify.js` → Supabase Edge Function `slack-notify` → 채널별 Slack Webhook 경로로 전송
-- **서비스 통계:** 브라우저 계측 + Database 직접 집계 + `service-usage-collect` Edge Function의 GitHub/Supabase 공식 API 조회를 병합. 1시간 주기 수집과 70/85/95% 운영 채널 알림
+- **서비스 통계:** 브라우저 계측 + Database 직접 집계 + `service-usage-collect` Edge Function의 GitHub/Supabase 공식 API 조회를 병합. 6시간 주기 수집과 70/85/95% 운영 채널 알림
 - **공통 코드 관리:** 브라우저는 `js/codes.js`의 기본 코드북을 우선 사용하고, DB에 `code_items`가 있으면 활성 코드/라벨/정렬/색상 값을 불러와 덮어씁니다.
 - **버전 관리:** 모든 페이지는 고정 `?v=` 쿼리 대신 `js/version.js`가 최신 버전을 조회하고, 구버전 자산/세션을 감지하면 자산 재검증 또는 재로그인을 유도합니다.
 

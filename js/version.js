@@ -2,9 +2,46 @@
  * 버전 관리 모듈 - CHO-Talents
  */
 const APP_VERSION = {
-  current: '4.2.16',
-  date: '2026-08-24',
+  current: '4.2.20',
+  date: '2026-10-06',
   history: [
+    {
+      version: '4.2.20',
+      date: '2026-10-06',
+      title: '세션 만료 로그와 사용량 계측 요청 절감',
+      changes: [
+        '24시간 비활성 자동 로그아웃과 관련 인증 리디렉트 로그를 제거해 장시간 미사용 후 반복 이동이 발생하지 않도록 했습니다.',
+        '메뉴 배지 조회에 사용자·권한별 30초 캐시와 진행 중 요청 공유를 적용해 페이지 초기화 과정의 중복 조회를 줄였습니다.',
+        '브라우저 사용량 계측은 10분 배치, 안정적인 이벤트 키, 재시도 지연, 탭 간 전송 잠금으로 바꾸고 서버 수집 주기는 6시간으로 조정했습니다.'
+      ]
+    },
+    {
+      version: '4.2.19',
+      date: '2026-08-25',
+      title: '구매 전체 목록 현재 처리자 표시',
+      changes: [
+        '구매 관리 전체 탭에서 이전 처리 대신 현재 상태를 처리한 담당자와 처리 시각을 표시합니다.',
+        '구매 신청과 취소 상태는 저장된 처리자 정보가 없어 기존처럼 표시하지 않습니다.'
+      ]
+    },
+    {
+      version: '4.2.18',
+      date: '2026-08-25',
+      title: '구매 프로필 조회 RPC 컬럼 충돌 수정',
+      changes: [
+        '구매 주문 프로필 조회 RPC에서 반환 컬럼과 호출자 프로필의 department_id 이름이 충돌하던 문제를 수정했습니다.',
+        '운영 DB에는 수정된 docs/TASK-112_purchase_order_profile_context_visibility.sql을 다시 적용해야 합니다.'
+      ]
+    },
+    {
+      version: '4.2.17',
+      date: '2026-08-25',
+      title: '구매 목록 신청자·처리자 표시 범위 보정',
+      changes: [
+        '구매 관리 목록의 기존 주문 조회 권한은 유지하면서, 목록에 이미 표시된 주문의 신청자·부서·이전 처리자 정보를 관리 부서와 관계없이 표시하도록 보완했습니다.',
+        '운영 DB에는 docs/TASK-112_purchase_order_profile_context_visibility.sql 적용이 필요합니다.'
+      ]
+    },
     {
       version: '4.2.16',
       date: '2026-08-24',
@@ -2510,7 +2547,6 @@ async function _forceLogoutForVersion(latestVersion, sessionVersion) {
       sessionStorage.removeItem('cho_admin_session');
     }
     localStorage.removeItem(VERSION_SESSION_KEY);
-    localStorage.removeItem('cho_last_activity');
   } catch (e) {}
 
   alert('새 버전이 배포되어 다시 로그인해주세요.');
